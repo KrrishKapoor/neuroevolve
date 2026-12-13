@@ -1,14 +1,14 @@
 # neuroevolve
 
 <p align="center">
-  <img alt="neuroevolve: tiny, seeded neuroevolution for TypeScript" src="https://raw.githubusercontent.com/KrrishKapoor/evolve-racer/main/docs/banner.png" width="100%">
+  <img alt="neuroevolve: tiny, seeded neuroevolution for TypeScript" src="https://raw.githubusercontent.com/KrrishKapoor/neuroevolve/main/docs/banner.png" width="100%">
 </p>
 
 <!-- npm badge is static until neuroevolve is published. After publishing, swap its src for https://img.shields.io/npm/v/neuroevolve?style=flat -->
 <p align="center">
-  <a href="https://github.com/KrrishKapoor/evolve-racer/actions/workflows/ci.yml"><img alt="ci" src="https://img.shields.io/github/actions/workflow/status/KrrishKapoor/evolve-racer/ci.yml?branch=main&label=ci&style=flat"></a>
+  <a href="https://github.com/KrrishKapoor/neuroevolve/actions/workflows/ci.yml"><img alt="ci" src="https://img.shields.io/github/actions/workflow/status/KrrishKapoor/neuroevolve/ci.yml?branch=main&label=ci&style=flat"></a>
   <a href="https://www.npmjs.com/package/neuroevolve"><img alt="npm v0.1.0" src="https://img.shields.io/badge/npm-v0.1.0-blue?style=flat"></a>
-  <a href="https://github.com/KrrishKapoor/evolve-racer/blob/main/LICENSE"><img alt="license MIT" src="https://img.shields.io/badge/license-MIT-green?style=flat"></a>
+  <a href="https://github.com/KrrishKapoor/neuroevolve/blob/main/LICENSE"><img alt="license MIT" src="https://img.shields.io/badge/license-MIT-green?style=flat"></a>
   <img alt="node 18+" src="https://img.shields.io/badge/node-18%2B-brightgreen?style=flat">
   <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-brightgreen?style=flat">
   <img alt="about 2.6 kB gzipped" src="https://img.shields.io/badge/gzipped-2.6%20kB-ff4d1a?style=flat">
@@ -23,9 +23,9 @@ Tiny, seeded neuroevolution for TypeScript and JavaScript. Evolve small neural n
 - **Bring your own world:** you write the environment and the fitness function. There is no game built in.
 - **See inside:** the inspector draws every weight and neuron of an agent as it runs. Plain DOM and Canvas2D, no framework.
 
-It powers [Evolve Racer](https://evolve-racer.pages.dev/), where a thousand cars learn to drive a track you draw. Click any car there to see the inspector in action.
+It powers [Evolve Racer](https://github.com/KrrishKapoor/evolve-racer), where a thousand cars learn to drive a track you draw, and clicking any car opens the inspector.
 
-![Evolve Racer demo: a thousand cars crash early, learn a clean racing line over generations, then a car is clicked and the network inspector opens](https://raw.githubusercontent.com/KrrishKapoor/evolve-racer/main/docs/demo.webp)
+![Evolve Racer demo: a thousand cars crash early, learn a clean racing line over generations, then a car is clicked and the network inspector opens](https://raw.githubusercontent.com/KrrishKapoor/neuroevolve/main/docs/demo.webp)
 
 ## Install
 
@@ -91,7 +91,7 @@ Give the container a size (say 340 × 420 px). Call `update()` every frame while
 ## Examples
 
 - [`examples/cartpole/train.mjs`](examples/cartpole/train.mjs): Node. Cart-pole with wind and a moving target; the mean score climbs from about 25 to about 650 out of 1000 in 40 generations. Run `npm run build`, then `node examples/cartpole/train.mjs`.
-- [`examples/cartpole/index.html`](examples/cartpole/index.html): the same task in the browser, with the inspector showing the champion live. Run `npm run build`, serve this package folder with any static server (for example `npx serve .`), and open `/examples/cartpole/`.
+- [`examples/cartpole/index.html`](examples/cartpole/index.html): the same task in the browser, with the inspector showing the champion live. Run `npm run build`, serve the repo folder with any static server (for example `npx serve .`), and open `/examples/cartpole/`.
 - [Evolve Racer](https://github.com/KrrishKapoor/evolve-racer): a full app built on this package, with ray sensors, a Web Worker sim and the inspector.
 
 ## API
@@ -147,12 +147,20 @@ Distance sensors for 2D agents. `walls` is flat `x0, y0, x1, y1` per segment. Re
 - `createNetView(canvas, options)`: just the diagram on a canvas you own. Options include `inputLabels`, `outputLabels` (strings or `(value) => string`), `columnLabels`, `theme`, `smoothing`, and `drawInputs` / `drawOutputs` hooks to draw your own glyphs. Evolve Racer uses those hooks to draw its ray sensors.
 - `drawBipolarBar`, `LIGHT_THEME`, `DARK_THEME`, `autoTheme`.
 
-## Checks
+## Built with neuroevolve
+
+- [Evolve Racer](https://github.com/KrrishKapoor/evolve-racer): draw a track and watch a thousand cars learn to drive it. Ray sensors, a Web Worker sim, and the inspector on every car.
+
+## Development
 
 ```sh
-npm test          # engine and inspector tests (vitest)
+npm ci
+npm test          # engine, inspector and CLI tests (vitest, needs Node 22+)
 npm run build     # dist/ with .js and .d.ts
+npm pack --dry-run
 ```
+
+The package itself runs on Node 18+; CI installs the packed tarball on Node 18 and 22 and runs it.
 
 ## License
 

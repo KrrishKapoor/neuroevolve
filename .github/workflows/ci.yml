@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    # The dev tools (vitest 5) need Node 22+, so build, typecheck and test run here.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm pack --dry-run
+      - run: npm pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tarball
+          path: neuroevolve-*.tgz
+
+  runtime:
+    # The published package itself supports Node 18+: install the packed tarball and run it.
+    needs: test
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 22]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: tarball
+      - run: npm init -y >/dev/null && npm install ./neuroevolve-*.tgz
+      - run: node --input-type=module -e "import { createPopulation } from 'neuroevolve'; const p = createPopulation({ layers: [2, 4, 1], size: 20, seed: 1 }); const s = p.evolve((i) => p.think(i, [1, 0])[0]); if (!Number.isFinite(s.best)) process.exit(1); console.log('ok', s);"
+      - run: npx neuroevolve --version
+      - run: npx neuroevolve demo --gens 3
