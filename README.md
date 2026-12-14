@@ -4,10 +4,9 @@
   <img alt="neuroevolve: tiny, seeded neuroevolution for TypeScript" src="https://raw.githubusercontent.com/KrrishKapoor/neuroevolve/main/docs/banner.png" width="100%">
 </p>
 
-<!-- npm badge is static until neuroevolve is published. After publishing, swap its src for https://img.shields.io/npm/v/neuroevolve?style=flat -->
 <p align="center">
   <a href="https://github.com/KrrishKapoor/neuroevolve/actions/workflows/ci.yml"><img alt="ci" src="https://img.shields.io/github/actions/workflow/status/KrrishKapoor/neuroevolve/ci.yml?branch=main&label=ci&style=flat"></a>
-  <a href="https://www.npmjs.com/package/neuroevolve"><img alt="npm v0.1.0" src="https://img.shields.io/badge/npm-v0.1.0-blue?style=flat"></a>
+  <a href="https://www.npmjs.com/package/neuroevolve"><img alt="npm version" src="https://img.shields.io/npm/v/neuroevolve?style=flat"></a>
   <a href="https://github.com/KrrishKapoor/neuroevolve/blob/main/LICENSE"><img alt="license MIT" src="https://img.shields.io/badge/license-MIT-green?style=flat"></a>
   <img alt="node 18+" src="https://img.shields.io/badge/node-18%2B-brightgreen?style=flat">
   <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-brightgreen?style=flat">
